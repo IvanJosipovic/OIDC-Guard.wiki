@@ -66,7 +66,7 @@ metadata:
     nginx.ingress.kubernetes.io/auth-response-headers: JWT-Claim-Groups, JWT-Claim-Scope
 ```
 ## Signin
-Signs-In the using the OIDC flow and saves the claims into a cookie
+Signs-In the using the OIDC flow and saves the claims into a encrypted cookie
 ## Signout
 Signs-Out the current user
 ## UserInfo
