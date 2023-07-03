@@ -1,7 +1,70 @@
 OIDC-Guard contains the following endpoints:
 
 ## Auth
-Returns OK or Unauthorized 
+Returns OK or Unauthorized
+### Parameters
+
+The /auth endpoint supports configurable parameters in the format of \{claim\}=\{value\}. In the case the same claim is called more than once, the traffic will have to match only one.
+
+For example, using the following query string
+/auth?  
+tid=11111111-1111-1111-1111-111111111111  
+&aud=22222222-2222-2222-2222-222222222222  
+&aud=33333333-3333-3333-3333-333333333333  
+
+Along with validating the JWT token, the token must have a claim tid=11111111-1111-1111-1111-111111111111 and one of aud=22222222-2222-2222-2222-222222222222 or aud=33333333-3333-3333-3333-333333333333
+
+### How to query arrays
+
+The /auth endpoint is able to query arrays. We'll use the following JWT token in the example.
+
+```json
+{
+  "email": "johndoe@example.com",
+  "groups": ["admin", "developers"],
+}
+```
+
+Using the following query string we can limit this endpoint to only tokens with an admin group
+/auth?  
+groups=admin
+
+### Inject claims as headers
+
+The /auth endpoint supports a custom parameter called "inject-claim". The value is the name of claim which will be added to the response headers.
+
+For example, using the following query string
+/auth?  
+tid=11111111-1111-1111-1111-111111111111  
+&aud=22222222-2222-2222-2222-222222222222  
+&inject-claim=email
+
+The /auth response will contain header email=someuser@domain.com
+
+### Inject claims as headers with custom name
+
+The value should be in the following format, "\{claim name\},\{header name\}".
+
+For example, using the following query string
+/auth?  
+tid=11111111-1111-1111-1111-111111111111  
+&aud=22222222-2222-2222-2222-222222222222  
+&inject-claim=email,mail
+
+The /auth response will contain header mail=someuser@domain.com
+
+Example Ingress
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app
+  annotations:
+    nginx.ingress.kubernetes.io/auth-url: https://oidc-guard.company.com/auth?aud=11111111-11111-1111111111&inject-claim=groups,JWT-Claim-Groups&inject-claim=scope,JWT-Claim-Scope
+    nginx.ingress.kubernetes.io/auth-signin: https://oidc-guard.company.com/signin
+    nginx.ingress.kubernetes.io/auth-response-headers: JWT-Claim-Groups, JWT-Claim-Scope
+```
 ## Signin
 Signs-In the using the OIDC flow and saves the claims into a cookie
 ## Signout
