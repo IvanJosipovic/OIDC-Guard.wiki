@@ -82,3 +82,13 @@ Displays a Dictionary of claims
   "uti": "UyqzI9UJhEeDOGrxvJY0AA"
 }
 ```
+
+## Metrics
+
+Metrics are exposed on :8080/metrics
+
+| Metric Name  | Description |
+|---|---|
+| oidc_guard_authorized | Number of Authorized operations ongoing |
+| oidc_guard_unauthorized | Number of Unauthorized operations ongoing |
+| oidc_guard_signin | Number of Sign-in operations ongoing |
