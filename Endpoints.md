@@ -101,3 +101,4 @@ Metrics are exposed on :8080/metrics
 | oidc_guard_authorized | Number of Authorized operations ongoing |
 | oidc_guard_unauthorized | Number of Unauthorized operations ongoing |
 | oidc_guard_signin | Number of Sign-in operations ongoing |
+| oidc_guard_signout | Number of Sign-out operations ongoing |
