@@ -67,8 +67,16 @@ metadata:
 ```
 ## Signin
 Signs-In the using the OIDC flow and saves the claims into a encrypted cookie
+
+### Parameters
+"rd" which is the url that the sign in process will redirect the user to 
+
 ## Signout
-Signs-Out the current user
+Signs-Out the current user and removes the authentication cookie
+
+### Parameters
+"rd" which is the url that the sign in process will redirect the user to 
+
 ## UserInfo
 Displays a Dictionary of claims
 ```json
