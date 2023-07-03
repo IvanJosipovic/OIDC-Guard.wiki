@@ -1,0 +1,1 @@
+![alt text](https://raw.githubusercontent.com/IvanJosipovic/oidc-guard/main/docs/Workflow-Diagram.png)
