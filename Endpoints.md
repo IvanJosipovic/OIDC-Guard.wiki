@@ -76,7 +76,7 @@ Signs-In the using the OIDC flow and saves the claims into a encrypted cookie
 Signs-Out the current user and removes the authentication cookie
 
 ### Parameters
-"rd" which is the url that the sign in process will redirect the user to 
+"rd" which is the url that the sign out process will redirect the user to 
 
 ## UserInfo
 Displays a Dictionary of claims
