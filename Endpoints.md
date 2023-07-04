@@ -67,7 +67,7 @@ metadata:
     nginx.ingress.kubernetes.io/auth-response-headers: JWT-Claim-Groups, JWT-Claim-Scope
 ```
 #### Skip Auth
-The /auth endpoint supports custom parameters called "skip-auth" and skip-auth-ne.
+The /auth endpoint supports custom parameters called "skip-auth" and "skip-auth-ne".
 
 These parameters support the following formats:
 - HTTP_METHOD,REGEX
