@@ -66,6 +66,28 @@ metadata:
     nginx.ingress.kubernetes.io/auth-signin: https://oidc-guard.company.com/signin
     nginx.ingress.kubernetes.io/auth-response-headers: JWT-Claim-Groups, JWT-Claim-Scope
 ```
+#### Skip Auth
+The /auth endpoint supports custom parameters called "skip-auth" and skip-auth-ne.
+
+These parameters support the following formats:
+- HTTP_METHOD,REGEX
+  - the first part is the HTTP Method, ie GET, POST etc
+  - the second part is a Regex rule 
+- REGEX
+  - regex the path needs to match
+
+For example, the following query string will skip authentication for GETs to the /favicon.ico
+/auth?  
+skip-auth=GET,\/favicon\.ico$
+
+For example, the following query string will skip authentication for all METHODS which have /api/ in the path
+/auth?  
+skip-auth=\/api\/
+
+For example, the following query string will skip authentication for all METHODS which do not have /api/ in the path
+/auth?  
+skip-auth-ne=\/api\/
+
 ## Signin
 Signs-In the using the OIDC flow and saves the claims into a encrypted cookie
 
