@@ -76,17 +76,14 @@ These parameters support the following formats:
 - REGEX
   - regex the path needs to match
 
-For example, the following query string will skip authentication for GETs to the /favicon.ico
-/auth?  
-skip-auth=GET,\/favicon\.ico$
+For example, the following query string will skip authentication for GETs to the /favicon.ico  
+/auth?skip-auth=GET,\/favicon\.ico$
 
-For example, the following query string will skip authentication for all METHODS which have /api/ in the path
-/auth?  
-skip-auth=\/api\/
+For example, the following query string will skip authentication for all METHODS which have /api/ in the path  
+/auth?skip-auth=\/api\/
 
-For example, the following query string will skip authentication for all METHODS which do not have /api/ in the path
-/auth?  
-skip-auth-ne=\/api\/
+For example, the following query string will skip authentication for all METHODS which do not have /api/ in the path  
+/auth?skip-auth-ne=\/api\/
 
 ## Signin
 Signs-In the using the OIDC flow and saves the claims into a encrypted cookie
