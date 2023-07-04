@@ -1,6 +1,6 @@
-## Configure Ingress (external instance)
+## Configure Ingress
 
-Use this approach if you configure oidc-guard with a dedicated ingress
+Use this approach if you configure oidc-guard as a dedicated endpoint
 
 ```yaml
 apiVersion: networking.k8s.io/v1
