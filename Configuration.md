@@ -27,4 +27,4 @@ spec:
 
 
 ## Helm Values
-https://github.com/IvanJosipovic/OIDC-Guard/blob/main/charts/oidc-guard/values.yaml#L17C1-L98C11
+https://github.com/IvanJosipovic/OIDC-Guard/blob/main/charts/oidc-guard/values.yaml#L17-L89
