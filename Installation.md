@@ -8,7 +8,7 @@
 
 ### Configure Helm Values
 
-Download the default [Helm Values](charts/oidc-guard/values.yaml)
+Download the default [Helm Values](https://raw.githubusercontent.com/IvanJosipovic/OIDC-Guard/main/charts/oidc-guard/values.yaml)
 
 ```bash
 curl https://raw.githubusercontent.com/IvanJosipovic/OIDC-Guard/main/charts/oidc-guard/values.yaml --output values.yaml
