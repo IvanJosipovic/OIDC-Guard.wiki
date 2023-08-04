@@ -66,6 +66,53 @@ metadata:
     nginx.ingress.kubernetes.io/auth-signin: https://oidc-guard.company.com/signin
     nginx.ingress.kubernetes.io/auth-response-headers: JWT-Claim-Groups, JWT-Claim-Scope
 ```
+
+#### Inject JSON claims
+The /auth endpoint supports a custom parameter called "inject-json-claim". This parameter allows parsing JSON Claims and extracting values using JSON Path.
+
+For example, assume we have the following JWT token
+
+```json
+{
+  "aud": "/projects/project_number/apps/my_project_id",
+  "gcip": '{
+    "auth_time": 1553219869,
+    "email": "demo_user@gmail.com",
+    "email_verified": true,
+    "firebase": {
+      "identities": {
+        "email": [
+          "demo_user@gmail.com"
+        ],
+        "saml.myProvider": [
+          "demo_user@gmail.com"
+        ]
+      },
+      "sign_in_attributes": {
+        "firstname": "John",
+        "group": "test group",
+        "role": "admin",
+        "lastname": "Doe"
+      },
+      "sign_in_provider": "saml.myProvider",
+      "tenant": "my_tenant_id"
+    },
+    "sub": "gZG0yELPypZElTmAT9I55prjHg63"
+  }',
+  "email": "securetoken.google.com/my_project_id/my_tenant_id:demo_user@gmail.com",
+  "exp": 1553220470,
+  "iat": 1553219870,
+  "iss": "https://cloud.google.com/iap",
+  "sub": "securetoken.google.com/my_project_id/my_tenant_id:gZG0yELPypZElTmAT9I55prjHg63"
+}
+```
+
+We can extract the role into a custom header by using the following:
+/auth?  
+inject-json-claim=role,gcim,$.firebase.sign_in_attributes.role
+
+The /auth response will contain header role=admin
+
 #### Skip Auth
 The /auth endpoint supports custom parameters called "skip-auth" and "skip-auth-ne".
 
