@@ -30,7 +30,7 @@ spec:
 https://github.com/IvanJosipovic/OIDC-Guard/blob/main/charts/oidc-guard/values.yaml#L17-L107
 
 ## Google Identity Aware Proxy
-In order to use OIDC-Guard with the Google IAP, you need to set the JWKSUrl, authorizationHeader and validIssuers settings.
+In order to use OIDC-Guard with the Google IAP, you need to set the JWKSUrl, authorizationHeader, prependBearer and validIssuers settings.
 ```yaml
 settings:
   # Skip Authentication for CORS Preflight requests
