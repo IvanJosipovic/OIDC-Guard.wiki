@@ -109,7 +109,7 @@ For example, assume we have the following JWT token
 
 We can extract the role into a custom header by using the following:
 /auth?  
-inject-json-claim=role,gcip,$.firebase.sign_in_attributes.role
+inject-json-claim=role,gcip,%24.firebase.sign_in_attributes.role
 
 The /auth response will contain header role=admin
 
