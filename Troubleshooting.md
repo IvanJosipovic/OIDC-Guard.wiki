@@ -14,6 +14,8 @@ In this case, you would want the settings.cookie.cookieDomain in the Helm values
 ## 502 Bad Gateway after sign-in
 If you sign-in and are followed by a 502 Bad Gateway error, its likely that your cookie is too large to be allowed by Ingress Nginx default settings.
 
+Check the Ingress Nginx logs for more details, if you see the following error, "Request Header Or Cookie Too Large"
+
 You can fix this by updating Ingress Nginx Helm values with the following:
 ```
 controller:
