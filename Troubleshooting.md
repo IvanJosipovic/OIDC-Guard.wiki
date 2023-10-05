@@ -1,4 +1,5 @@
-# (Cookie Auth) Redirect loop after sign-in
+# Cookie Auth
+## Redirect loop after sign-in
 If you sign-in and are followed by a redirect loop.
 For example, demoapp -> singin -> authorize -> signin-oidc -> demoapp -> singin -> authorize -> signin-oidc -> demoapp
 
@@ -8,3 +9,13 @@ oidc-guard.domain.com
 my-app.domain.com
 
 In this case, you would want the settings.cookie.cookieDomain in the helm values to be "domain.com"
+
+## 502 Bad Gateway
+If you sign-in and are followed by a 502 Bad Gateway error, its likely that your cookie is too large be allowed by Nginx Ingress default settings.
+
+You can fix this by updating nginx ingress helm values with the following:
+
+controller:
+  config: 
+   large-client-header-buffers: 4 16k
+More details, https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/#large-client-header-buffers
