@@ -5,10 +5,8 @@ For example, demoapp -> singin -> authorize -> signin-oidc -> demoapp -> singin 
 
 This is likely caused by the cookie domain settings.
 
-Lets say that you have a setup like this:
-
-oidc-guard.domain.com
-
+Lets say that you have a setup like this:  
+oidc-guard.domain.com  
 my-app.domain.com
 
 In this case, you would want the settings.cookie.cookieDomain in the helm values to be "domain.com"
