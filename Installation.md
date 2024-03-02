@@ -1,4 +1,4 @@
-### Identity Provider Configuration
+### Identity Provider Configuration for Cookie Auth
 
 - Register an application with the following settings:
   - Reply Url: https://{hostname}/signin-oidc
