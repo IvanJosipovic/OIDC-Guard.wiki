@@ -1,6 +1,6 @@
 OIDC-Guard contains the following endpoints:
 
-## Auth
+# Auth
 Returns OK or Unauthorized
 
 ### Parameters
@@ -15,7 +15,7 @@ tid=11111111-1111-1111-1111-111111111111
 
 Along with validating the JWT token, the token must have a claim tid=11111111-1111-1111-1111-111111111111 and one of aud=22222222-2222-2222-2222-222222222222 or aud=33333333-3333-3333-3333-333333333333
 
-#### How to query arrays
+### How to query arrays
 
 The /auth endpoint is able to query arrays. We'll use the following JWT token in the example.
 
@@ -30,7 +30,7 @@ Using the following query string we can limit this endpoint to only tokens with 
 /auth?  
 groups=admin
 
-#### Inject claims as headers
+### Inject claims as headers
 
 The /auth endpoint supports a custom parameter called "inject-claim". The value is the name of claim which will be added to the response headers.
 
@@ -42,7 +42,7 @@ tid=11111111-1111-1111-1111-111111111111
 
 The /auth response will contain header email=someuser@domain.com
 
-#### Inject claims as headers with custom name
+### Inject claims as headers with custom name
 
 The value should be in the following format, "\{claim name\},\{header name\}".
 
@@ -67,7 +67,7 @@ metadata:
     nginx.ingress.kubernetes.io/auth-response-headers: JWT-Claim-Groups, JWT-Claim-Scope
 ```
 
-#### Inject JSON claims
+### Inject JSON claims
 The /auth endpoint supports a custom parameter called "inject-json-claim". This parameter allows parsing JSON Claims and extracting values using JSON Path.
 
 For example, assume we have the following JWT token
@@ -113,7 +113,7 @@ inject-json-claim=role,gcip,%24.firebase.sign_in_attributes.role
 
 The /auth response will contain header role=admin
 
-#### Skip Auth
+### Skip Auth
 The /auth endpoint supports custom parameters called "skip-auth" and "skip-auth-ne".
 
 These parameters support the following formats:
@@ -132,19 +132,19 @@ For example, the following query string will skip authentication for all METHODS
 For example, the following query string will skip authentication for all METHODS which do not have /api/ in the path  
 /auth?skip-auth-ne=\/api\/
 
-## Signin
+# Signin
 Signs-In the using the OIDC flow and saves the claims into a encrypted cookie
 
 ### Parameters
 "rd" which is the url that the sign in process will redirect the user to 
 
-## Signout
+# Signout
 Signs-Out the current user and removes the authentication cookie
 
 ### Parameters
 "rd" which is the url that the sign out process will redirect the user to 
 
-## UserInfo
+# UserInfo
 Displays a Dictionary of claims
 ```json
 {
@@ -158,7 +158,7 @@ Displays a Dictionary of claims
 }
 ```
 
-## Metrics
+# Metrics
 
 Metrics are exposed on :8080/metrics
 
