@@ -37,14 +37,6 @@ settings:
   # https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request
   skipAuthPreflight: false
 
-  # Set host for http redirect used in the sign-in process
-  # When not set will use the apps hostname
-  host: ""
-
-  # Set scheme for http redirect used in the sign-in process (http or https)
-  # When not set, will accept X-Forwarded-Proto
-  scheme: ""
-
   # Log Level(Trace, Debug, Information, Warning, Error, Critical, and None)
   logLevel: Information
 
