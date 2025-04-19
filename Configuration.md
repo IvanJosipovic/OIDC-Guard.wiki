@@ -1,6 +1,6 @@
 ## Configure Ingress
 
-Use this approach if you configure oidc-guard as a dedicated endpoint
+Use this approach if you configure oidc-guard for JWT and Cookie validation.
 
 ```yaml
 apiVersion: networking.k8s.io/v1
