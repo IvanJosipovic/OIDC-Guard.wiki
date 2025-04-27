@@ -62,7 +62,7 @@ kind: Ingress
 metadata:
   name: app
   annotations:
-    nginx.ingress.kubernetes.io/auth-url: https://oidc-guard.namespace.svc/auth?aud=11111111-11111-1111111111&inject-claim=groups,JWT-Claim-Groups&inject-claim=scope,JWT-Claim-Scope
+    nginx.ingress.kubernetes.io/auth-url: https://oidc-guard.namespace.svc.cluster.local/auth?aud=11111111-11111-1111111111&inject-claim=groups,JWT-Claim-Groups&inject-claim=scope,JWT-Claim-Scope
     nginx.ingress.kubernetes.io/auth-signin: https://oidc-guard.company.com/signin
     nginx.ingress.kubernetes.io/auth-response-headers: JWT-Claim-Groups, JWT-Claim-Scope
 ```
