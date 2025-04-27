@@ -8,7 +8,7 @@ kind: Ingress
 metadata:
   name: ingress
   annotations:
-    nginx.ingress.kubernetes.io/auth-url: https://oidc-guard.namespace.svc/auth?aud=22222222-2222-2222-2222-222222222222&aud=33333333-3333-3333-3333-333333333333
+    nginx.ingress.kubernetes.io/auth-url: https://oidc-guard.namespace.svc.cluster.local/auth?aud=22222222-2222-2222-2222-222222222222&aud=33333333-3333-3333-3333-333333333333
     nginx.ingress.kubernetes.io/auth-signin: https://oidc-guard.company.com/signin
 spec:
 ```
@@ -21,7 +21,7 @@ kind: Ingress
 metadata:
   name: ingress
   annotations:
-    nginx.ingress.kubernetes.io/auth-url: https://oidc-guard.namespace.svc/auth?aud=22222222-2222-2222-2222-222222222222&aud=33333333-3333-3333-3333-333333333333
+    nginx.ingress.kubernetes.io/auth-url: https://oidc-guard.namespace.svc.cluster.local/auth?aud=22222222-2222-2222-2222-222222222222&aud=33333333-3333-3333-3333-333333333333
 spec:
 ```
 
