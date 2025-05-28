@@ -160,7 +160,7 @@ Displays a Dictionary of claims
 
 # Metrics
 
-Metrics are exposed on :8080/metrics
+Metrics are exposed on /metrics
 
 | Metric Name  | Description |
 |---|---|
